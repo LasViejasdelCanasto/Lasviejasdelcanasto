@@ -4,7 +4,7 @@
   const CLAVE = 'lvc-canasto';
   const clp = n => '$' + Math.round(n).toLocaleString('es-CL');
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const porId = Object.fromEntries(TIENDA.productos.map(p => [p.id, p]));
+  const porId = Object.fromEntries(TIENDA.productos.filter(p => p.categoria !== 'juguetes').map(p => [p.id, p]));
 
   // ---------- Estado del canasto ----------
   let canasto = [];
@@ -38,8 +38,7 @@
     { id: 'hogar', nombre: 'Hogar y mesa' },
     { id: 'regalos', nombre: 'Regalos' },
     { id: 'parrilla', nombre: 'Parrilla' },
-    { id: 'gourmet', nombre: 'Gourmet' },
-    { id: 'juguetes', nombre: 'Juguetes' }
+    { id: 'gourmet', nombre: 'Gourmet' }
   ];
   function seccionDe(p) {
     if (p.categoria === 'navidad') return 'hogar';
